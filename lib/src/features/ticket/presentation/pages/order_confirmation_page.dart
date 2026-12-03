@@ -123,7 +123,12 @@ class OrderConfirmationPage extends StatelessWidget {
               child: SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () => context.go('/holdings'),
+                  onPressed: () {
+                    Navigator.of(context).pop(); // pop confirmation
+                    Navigator.of(context).pop(); // pop ticket
+                    // GoRouter shell is now visible; switch to holdings tab
+                    GoRouter.of(context).go('/holdings');
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.blue,
                     foregroundColor: AppColors.textPrimary,
@@ -137,7 +142,7 @@ class OrderConfirmationPage extends StatelessWidget {
               child: SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
-                  onPressed: () => context.pop(),
+                  onPressed: () => Navigator.of(context).pop(),
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: AppColors.border),
                   ),

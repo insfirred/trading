@@ -81,24 +81,17 @@ class WatchlistTabs extends StatelessWidget {
   Widget _buildNewButton(BuildContext context) {
     return GestureDetector(
       onTap: onCreateNew,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.border, style: BorderStyle.none),
-          borderRadius: BorderRadius.circular(999),
-        ),
-        child: CustomPaint(
-          painter: _DashedBorderPainter(color: AppColors.border, radius: 999),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            child: Text(
-              '+ New',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textSecondary,
-              ),
+      child: CustomPaint(
+        painter: _DashedBorderPainter(color: AppColors.border, radius: 999),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          child: Text(
+            '+ New',
+            style: TextStyle(
+              fontFamily: 'Inter',
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textSecondary,
             ),
           ),
         ),

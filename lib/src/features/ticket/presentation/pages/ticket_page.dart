@@ -19,6 +19,7 @@ class _TicketPageState extends State<TicketPage>
     with SingleTickerProviderStateMixin {
   bool _isBuy = true;
   int _quantity = 1;
+  bool _navigatedToConfirmation = false;
   late final AnimationController _flashController;
   late Animation<Color?> _flashAnimation;
   int? _lastPrice;
@@ -78,7 +79,10 @@ class _TicketPageState extends State<TicketPage>
 
     return BlocListener<PortfolioBloc, PortfolioState>(
       listener: (context, state) {
-        if (state is OrderPlaced && state.order.symbol == widget.symbol) {
+        if (state is OrderPlaced &&
+            state.order.symbol == widget.symbol &&
+            !_navigatedToConfirmation) {
+          _navigatedToConfirmation = true;
           setState(() => _quantity = 1);
           final holding = state.holdings[widget.symbol];
           Navigator.of(context).push(
@@ -90,7 +94,7 @@ class _TicketPageState extends State<TicketPage>
                 holdingAvgCost: holding?.avgCostPaise ?? 0,
               ),
             ),
-          );
+          ).then((_) => _navigatedToConfirmation = false);
         }
       },
       child: Scaffold(

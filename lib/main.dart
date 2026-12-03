@@ -70,6 +70,7 @@ class TradingApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
         title: 'Moon Stocks',
         theme: AppTheme.theme,
         routerConfig: appRouter,
