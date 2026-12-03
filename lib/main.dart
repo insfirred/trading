@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 
 import 'src/core/mock_market/mock_market.dart';
 import 'src/core/router/app_router.dart';
@@ -10,17 +11,30 @@ import 'src/features/market/presentation/bloc/market_bloc.dart';
 import 'src/features/market/presentation/bloc/market_event.dart';
 import 'src/features/splash/presentation/bloc/splash_bloc.dart';
 import 'src/features/splash/presentation/bloc/splash_event.dart';
+import 'src/features/watchlist/data/watchlist_repo_hive_impl.dart';
+import 'src/features/watchlist/presentation/bloc/watchlist_bloc.dart';
+import 'src/features/watchlist/presentation/bloc/watchlist_event.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+
   final marketRepo = MarketRepoMockImpl();
+  final watchlistRepo = WatchlistRepoHiveImpl();
+
   MockMarket.start(ticksPerSecond: 5);
-  runApp(TradingApp(marketRepo: marketRepo));
+  runApp(TradingApp(marketRepo: marketRepo, watchlistRepo: watchlistRepo));
 }
 
 class TradingApp extends StatelessWidget {
-  const TradingApp({super.key, required this.marketRepo});
+  const TradingApp({
+    super.key,
+    required this.marketRepo,
+    required this.watchlistRepo,
+  });
 
   final MarketRepo marketRepo;
+  final WatchlistRepoHiveImpl watchlistRepo;
 
   @override
   Widget build(BuildContext context) {
@@ -28,13 +42,14 @@ class TradingApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => SplashBloc()..add(NavigateToApp())),
         BlocProvider(
-          create:
-              (context) =>
-                  MarketBloc(marketRepo: marketRepo)..add(StartMarket()),
+          create: (context) =>
+              MarketBloc(marketRepo: marketRepo)..add(StartMarket()),
         ),
-
-        // BlocProvider(create: (context) => SplashBloc()),
-        // BlocProvider(create: (context) => SplashBloc())
+        BlocProvider(
+          create: (context) =>
+              WatchlistBloc(watchlistRepo: watchlistRepo)
+                ..add(LoadWatchlists()),
+        ),
       ],
       child: MaterialApp.router(
         title: 'Trading App',
