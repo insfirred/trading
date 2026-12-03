@@ -1,16 +1,52 @@
-# trading_app
+# Moon Stocks
 
-A new Flutter project.
+A real-time stock trading simulator built with Flutter. Features live price updates, multiple watchlists, buy/sell orders, and a portfolio view with live P&L — all powered by a mock NSE feed of 10 Indian stocks.
 
-## Getting Started
+## Demo
 
-This project is a starting point for a Flutter application.
+https://github.com/user-attachments/assets/5ccaeb1f-3158-4d59-8b44-f74ab3223d8a
 
-A few resources to get you started if this is your first Flutter project:
+## Features
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- **Live Market** — 10 stocks with real-time LTP, change, change %, breadth bar, and configurable tick rate
+- **Watchlists** — Create, rename, delete lists. Add/remove stocks, drag to reorder. Persisted via Hive
+- **Buy/Sell Ticket** — Market orders with live price updates, quantity stepper, inline validation, balance/holdings checks
+- **Holdings** — Portfolio with live P&L (per-stock and aggregate), sortable by P&L, symbol, or value
+- **Price Flash** — Green/red cell flash on each tick (450ms fade)
+- **Persistence** — Watchlists, wallet balance, holdings, and order history survive app restarts
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Tech Stack
+
+- Flutter & Dart
+- flutter_bloc (state management)
+- go_router (navigation)
+- hive_ce (local persistence)
+
+## Run
+
+```bash
+git clone <repo-url>
+cd trading_app
+flutter pub get
+flutter run
+```
+
+Requires Flutter 3.22+ and Dart 3.7+.
+
+## Architecture
+
+```
+lib/src/
+  core/
+    mock_market/    # Price feed (configurable tick rate)
+    portfolio/      # Wallet, holdings, orders (BLoC + Hive)
+    router/         # GoRouter + shell navigation
+    theme/          # Dark theme, design tokens
+  features/
+    market/         # Live market screen
+    watchlist/      # Watchlist CRUD + persistence
+    ticket/         # Buy/sell order form + confirmation
+    holdings/       # Portfolio view with live P&L
+```
+
+Clean architecture per feature: `domain/` (models, repo interface) → `data/` (Hive impl) → `presentation/` (BLoC, pages, widgets).
