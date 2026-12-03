@@ -4,7 +4,7 @@ A real-time stock trading simulator built with Flutter. Features live price upda
 
 ## Demo
 
-https://github.com/user-attachments/assets/5ccaeb1f-3158-4d59-8b44-f74ab3223d8a
+[Watch the demo video](https://drive.google.com/file/d/1bjy6Sr2-9Ya_gg1BkrH-ydR2w3SXKy7U/view?usp=sharing)
 
 ## Features
 
