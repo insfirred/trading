@@ -19,10 +19,12 @@ class MockMarket {
   static final _controller = StreamController<Map<String, int>>.broadcast();
   static final _random = Random();
   static Timer? _timer;
+  static int currentTicksPerSecond = 2;
 
   static Stream<Map<String, int>> get stream => _controller.stream;
 
   static void start({int ticksPerSecond = 2}) {
+    currentTicksPerSecond = ticksPerSecond;
     _timer?.cancel();
     _timer = Timer.periodic(Duration(milliseconds: 1000 ~/ ticksPerSecond), (
       _,
