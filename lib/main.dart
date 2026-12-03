@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
 import 'src/core/mock_market/mock_market.dart';
+import 'src/core/portfolio/portfolio_bloc.dart';
+import 'src/core/portfolio/portfolio_repo_hive_impl.dart';
 import 'src/core/router/app_router.dart';
 import 'src/core/theme/app_theme.dart';
 import 'src/features/market/data/market_repo_mock_impl.dart';
@@ -21,9 +23,16 @@ void main() async {
 
   final marketRepo = MarketRepoMockImpl();
   final watchlistRepo = WatchlistRepoHiveImpl();
+  final portfolioRepo = PortfolioRepoHiveImpl();
 
   MockMarket.start(ticksPerSecond: 5);
-  runApp(TradingApp(marketRepo: marketRepo, watchlistRepo: watchlistRepo));
+  runApp(
+    TradingApp(
+      marketRepo: marketRepo,
+      watchlistRepo: watchlistRepo,
+      portfolioRepo: portfolioRepo,
+    ),
+  );
 }
 
 class TradingApp extends StatelessWidget {
@@ -31,10 +40,12 @@ class TradingApp extends StatelessWidget {
     super.key,
     required this.marketRepo,
     required this.watchlistRepo,
+    required this.portfolioRepo,
   });
 
   final MarketRepo marketRepo;
   final WatchlistRepoHiveImpl watchlistRepo;
+  final PortfolioRepoHiveImpl portfolioRepo;
 
   @override
   Widget build(BuildContext context) {
@@ -42,17 +53,24 @@ class TradingApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => SplashBloc()..add(NavigateToApp())),
         BlocProvider(
-          create: (context) =>
-              MarketBloc(marketRepo: marketRepo)..add(StartMarket()),
+          create:
+              (context) =>
+                  MarketBloc(marketRepo: marketRepo)..add(StartMarket()),
         ),
         BlocProvider(
-          create: (context) =>
-              WatchlistBloc(watchlistRepo: watchlistRepo)
-                ..add(LoadWatchlists()),
+          create:
+              (context) =>
+                  WatchlistBloc(watchlistRepo: watchlistRepo)
+                    ..add(LoadWatchlists()),
+        ),
+        BlocProvider(
+          create:
+              (context) =>
+                  PortfolioBloc(repo: portfolioRepo)..add(LoadPortfolio()),
         ),
       ],
       child: MaterialApp.router(
-        title: 'Trading App',
+        title: 'Moon Stocks',
         theme: AppTheme.theme,
         routerConfig: appRouter,
       ),

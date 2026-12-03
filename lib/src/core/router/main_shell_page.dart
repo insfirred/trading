@@ -27,7 +27,13 @@ class MainShellPage extends StatelessWidget {
           BottomNavigationBarItem(
             icon: Icon(Icons.star_outline_rounded),
             activeIcon: Icon(Icons.star_rounded),
-            label: 'WatchList',
+            label: 'Watchlist',
+          ),
+
+          BottomNavigationBarItem(
+            icon: Icon(Icons.work_outline_rounded),
+            activeIcon: Icon(Icons.work_rounded),
+            label: 'Holdings',
           ),
         ],
       ),

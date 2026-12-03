@@ -18,15 +18,16 @@ class SplashPage extends StatelessWidget {
             context.go('/market');
           }
         },
-        // child: Center(child: Text("Splash")),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Lottie.asset('assets/lottie/arrow_splash.json', repeat: false),
             SizedBox(height: 40),
             Text(
-              'Trading App',
-              style: Theme.of(context).textTheme.displayLarge,
+              'Moon Stocks',
+              style: Theme.of(context).textTheme.displayMedium,
+
+              textAlign: TextAlign.center,
             ),
           ],
         ),

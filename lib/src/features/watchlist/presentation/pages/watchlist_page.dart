@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/mock_market/mock_market.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -351,6 +352,7 @@ class _WatchListPageState extends State<WatchListPage> {
                       currentPrice: currentPrice,
                       openPrice: openPrice,
                       previousPrice: previousPrices[symbol],
+                      onTap: () => context.push('/ticket/$symbol'),
                     ),
                   );
                 },

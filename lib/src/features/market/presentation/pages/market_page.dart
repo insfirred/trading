@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/mock_market/mock_market.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -87,12 +88,15 @@ class _MarketPageState extends State<MarketPage> {
                               itemCount: symbols.length,
                               itemBuilder: (context, index) {
                                 final symbol = symbols[index];
-                                return MarketRow(
-                                  key: ValueKey(symbol),
-                                  symbol: symbol,
-                                  currentPrice: prices[symbol] ?? 0,
-                                  openPrice: openPrices[symbol] ?? 0,
-                                  previousPrice: previousPrices[symbol],
+                                return GestureDetector(
+                                  onTap: () => context.push('/ticket/$symbol'),
+                                  child: MarketRow(
+                                    key: ValueKey(symbol),
+                                    symbol: symbol,
+                                    currentPrice: prices[symbol] ?? 0,
+                                    openPrice: openPrices[symbol] ?? 0,
+                                    previousPrice: previousPrices[symbol],
+                                  ),
                                 );
                               },
                             ),
